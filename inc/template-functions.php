@@ -25,6 +25,10 @@ function pc_breadcrumbs() {
 		$archive = get_post_type_archive_link( 'hc_plugin' );
 		if ( $archive ) { echo '<a href="' . esc_url( $archive ) . '">' . esc_html__( 'Plugins', 'plugin-crafter' ) . '</a> <span aria-hidden="true">/</span> '; }
 		echo esc_html( get_the_title() );
+	} elseif ( is_singular( 'hc_documentation' ) || is_post_type_archive( 'hc_documentation' ) ) {
+		$archive = get_post_type_archive_link( 'hc_documentation' );
+		if ( is_singular( 'hc_documentation' ) && $archive ) { echo '<a href="' . esc_url( $archive ) . '">' . esc_html__( 'Documentation', 'plugin-crafter' ) . '</a> <span aria-hidden="true">/</span> '; echo esc_html( get_the_title() ); }
+		else { echo esc_html__( 'Documentation', 'plugin-crafter' ); }
 	} elseif ( is_page() ) { echo esc_html( get_the_title() ); }
 	elseif ( is_category() || is_tag() ) { single_term_title(); }
 	elseif ( is_search() ) { printf( esc_html__( 'Search: %s', 'plugin-crafter' ), esc_html( get_search_query() ) ); }
